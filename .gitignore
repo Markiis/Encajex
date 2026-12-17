@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Compilaciones
+dist/
+
+# Variables de entorno
+.env
+.env.local
+
+# Archivos temporales
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
