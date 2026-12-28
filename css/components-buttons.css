@@ -62,7 +62,11 @@
         background-color var(--transition-fast),
         border-color var(--transition-fast),
         color var(--transition-fast),
-        box-shadow var(--transition-fast);
+        transform var(--transition-fast);
+}
+
+.btn:active {
+    transform: scale(0.97);
 }
 
 .btn:disabled {
@@ -144,12 +148,19 @@
     border-radius: var(--radius-md);
     color: var(--color-text-secondary);
     background-color: transparent;
-    transition: background-color var(--transition-fast);
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
 }
 
 .icon-btn:hover {
     color: var(--color-text);
     background-color: var(--color-surface-hover);
+}
+
+.icon-btn:active {
+    transform: scale(0.97);
 }
 
 .icon-btn.is-active,

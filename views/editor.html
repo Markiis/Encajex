@@ -1,146 +1,596 @@
 <section class="page-view" id="editor-view" data-page="editor" hidden>
-    <div class="page-header">
-        <a class="page-back" href="#proyectos">
-            <span class="icon-mask icon-arrow-left icon-sm" aria-hidden="true"></span>
-            Mis proyectos
-        </a>
-
-        <h1 class="page-title">Planificador visual</h1>
-
-        <p class="page-description">Organiza tus objetos y encuentra una distribución adecuada.</p>
-    </div>
-
+    <h1 class="sr-only">Planificador visual</h1>
     <div id="workspace"></div>
-    <template id="editor-controls"
-        ><div class="tools">
-            <button class="btn btn-secondary" id="ed-undo">
-                <span class="icon-mask icon-sm icon-undo" aria-hidden="true"></span>Deshacer</button
-            ><button class="btn btn-secondary" id="ed-redo">
-                <span class="icon-mask icon-sm icon-redo" aria-hidden="true"></span>Rehacer</button
-            ><button class="btn btn-secondary" id="ed-less" aria-label="Alejar">
-                <span class="icon-mask icon-sm icon-zoom-out" aria-hidden="true"></span></button
-            ><button class="btn btn-secondary" id="ed-more" aria-label="Acercar">
-                <span class="icon-mask icon-sm icon-zoom-in" aria-hidden="true"></span></button
-            ><button class="btn btn-secondary" id="ed-fit">Ajustar vista</button
-            ><label
-                >Rejilla (cm)
-                <input
-                    id="ed-step"
-                    type="number"
-                    min="0"
-                    max="100000"
-                    value="10"
-                    step=".1" /></label
-            ><label><input id="ed-snap" type="checkbox" /> Ajustar a rejilla</label
-            ><span id="ed-saved"></span>
-        </div>
-        <div class="studio">
-            <div>
-                <div
-                    id="ed-board"
-                    role="group"
-                    aria-describedby="ed-selection ed-instructions"
-                    tabindex="0"
-                    aria-label="Plano interactivo"
-                ></div>
-                <span class="sr-only" id="ed-selection" role="status" aria-atomic="true"></span>
-                <p role="status" id="ed-status"></p>
-                <p class="form-hint" id="ed-instructions">
-                    Arrastra el fondo o usa Ctrl y las flechas para desplazar la vista. Flechas para
-                    mover, Mayús para pasos de 10 cm, R para girar. Las coordenadas parten de la
-                    esquina superior izquierda.
-                </p>
-                <div id="ed-extra">
-                    <div class="tools" id="ed-auto">
-                        <label
-                            >Separación (cm)
-                            <input
-                                class="form-control"
-                                type="number"
-                                value="0"
-                                min="0"
-                                max="100000"
-                                required
-                                step=".1" /></label
-                        ><label><input type="checkbox" checked /> Permitir giros</label
-                        ><button class="btn btn-primary">Encaje automático</button
-                        ><span role="status"></span>
-                        <dialog class="card" aria-labelledby="plan-title">
-                            <h2 id="plan-title">Propuesta</h2>
-                            <p class="sr-only" role="status" aria-atomic="true"></p>
-                            <div></div>
-                            <form method="dialog" class="tools">
-                                <button type="button" class="btn btn-secondary">Otra opción</button
-                                ><button class="btn btn-secondary">Descartar</button
-                                ><button class="btn btn-primary" type="button">Aplicar</button>
-                            </form>
-                        </dialog>
+    <template id="editor-controls">
+        <div class="ed">
+            <div class="ed-bar">
+                <a
+                    class="ed-icon"
+                    href="#proyectos"
+                    aria-label="Volver a mis proyectos"
+                    title="Mis proyectos"
+                    ><span class="icon-mask icon-chevron-left" aria-hidden="true"></span
+                ></a>
+                <div class="ed-title">
+                    <button type="button" id="ed-name" title="Cambiar nombre">
+                        <span></span
+                        ><span class="icon-mask icon-sm icon-pencil" aria-hidden="true"></span>
+                    </button>
+                    <input id="ed-rename" maxlength="80" aria-label="Nombre del proyecto" hidden />
+                    <span id="ed-saved"></span>
+                </div>
+                <div class="ed-history">
+                    <button
+                        type="button"
+                        class="ed-icon"
+                        id="ed-undo"
+                        aria-label="Deshacer (Ctrl+Z)"
+                        title="Deshacer (Ctrl+Z)"
+                    >
+                        <span class="icon-mask icon-sm icon-undo" aria-hidden="true"></span></button
+                    ><button
+                        type="button"
+                        class="ed-icon"
+                        id="ed-redo"
+                        aria-label="Rehacer (Ctrl+Y)"
+                        title="Rehacer (Ctrl+Y)"
+                    >
+                        <span class="icon-mask icon-sm icon-redo" aria-hidden="true"></span>
+                    </button>
+                </div>
+                <button
+                    type="button"
+                    class="ed-icon"
+                    id="ed-overflow"
+                    aria-label="Más acciones"
+                    title="Más acciones"
+                    aria-expanded="false"
+                    aria-controls="ed-actions"
+                >
+                    <span class="icon-mask icon-sm icon-ellipsis" aria-hidden="true"></span>
+                </button>
+                <div id="ed-actions">
+                    <div class="ed-segment" role="group" aria-label="Vista">
+                        <button type="button" id="ed-view-2d" aria-pressed="true">Plano</button
+                        ><button type="button" id="ed-view-3d" aria-pressed="false">3D</button>
                     </div>
-                    <div class="tools" id="ed-export">
-                        <strong>Exportar plano</strong><button class="btn btn-secondary">SVG</button
-                        ><button class="btn btn-secondary">PNG</button
-                        ><button class="btn btn-secondary">JSON</button>
+                    <button type="button" class="ed-button" id="ed-auto">
+                        <span class="icon-mask icon-sm icon-sparkles" aria-hidden="true"></span
+                        ><span>Encaje automático</span>
+                    </button>
+                    <button type="button" class="ed-button" id="ed-share">
+                        <span class="icon-mask icon-sm icon-share-2" aria-hidden="true"></span
+                        ><span>Compartir</span>
+                    </button>
+                    <div class="ed-dropdown">
+                        <button
+                            type="button"
+                            class="ed-button ed-primary"
+                            id="ed-export"
+                            aria-expanded="false"
+                            aria-controls="ed-export-menu"
+                        >
+                            <span class="icon-mask icon-sm icon-download" aria-hidden="true"></span
+                            ><span>Exportar</span>
+                        </button>
+                        <div class="ed-menu" id="ed-export-menu" hidden>
+                            <button type="button" data-export="report">
+                                <span
+                                    class="icon-mask icon-sm icon-printer"
+                                    aria-hidden="true"
+                                ></span
+                                >Informe (imprimir o PDF)
+                            </button>
+                            <button type="button" data-export="png">
+                                <span
+                                    class="icon-mask icon-sm icon-file-image"
+                                    aria-hidden="true"
+                                ></span
+                                >Imagen PNG
+                            </button>
+                            <button type="button" data-export="svg">
+                                <span
+                                    class="icon-mask icon-sm icon-file-code"
+                                    aria-hidden="true"
+                                ></span
+                                >Vector SVG
+                            </button>
+                            <button type="button" data-export="json">
+                                <span
+                                    class="icon-mask icon-sm icon-file-json"
+                                    aria-hidden="true"
+                                ></span
+                                >Copia JSON
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
-            <aside class="card page-stack">
-                <details open>
-                    <summary>Añadir objeto</summary>
-                    <div id="ed-catalog">
-                        <input
-                            class="form-control"
-                            type="search"
-                            placeholder="Buscar objeto…"
-                            aria-label="Buscar objeto"
-                        /><select class="form-control" aria-label="Categoría">
-                            <option value="">Todas las categorías</option></select
-                        ><select class="form-control" aria-label="Objeto"></select
-                        ><button disabled class="btn btn-primary">Añadir al plano</button
-                        ><small>Medidas orientativas en cm</small>
-                    </div>
-                    <button class="btn btn-secondary" id="ed-add">
-                        <span class="icon-mask icon-sm icon-plus" aria-hidden="true"></span
-                        >Personalizado
+            <div class="ed-side ed-left">
+                <div class="ed-tabs" role="tablist" aria-label="Paneles">
+                    <button
+                        type="button"
+                        role="tab"
+                        id="ed-tab-catalog"
+                        aria-controls="ed-panel-catalog"
+                        aria-selected="true"
+                        tabindex="0"
+                        data-tab="catalog"
+                    >
+                        Catálogo</button
+                    ><button
+                        type="button"
+                        role="tab"
+                        id="ed-tab-objects"
+                        aria-controls="ed-panel-objects"
+                        aria-selected="false"
+                        tabindex="-1"
+                        data-tab="objects"
+                    >
+                        Objetos</button
+                    ><button
+                        type="button"
+                        role="tab"
+                        id="ed-tab-space"
+                        aria-controls="ed-panel-space"
+                        aria-selected="false"
+                        tabindex="-1"
+                        data-tab="space"
+                    >
+                        Espacio
                     </button>
-                </details>
-                <label
-                    >Objetos<select
-                        class="form-control"
-                        aria-label="Objeto seleccionado"
-                        id="ed-list"
-                    ></select
-                ></label>
-                <details open id="ed-details">
-                    <summary>Propiedades · cm</summary>
-                    <div id="ed-fields"></div>
-                    <div class="tools">
-                        <button class="btn btn-secondary" id="ed-rotate">
-                            <span class="icon-mask icon-sm icon-rotate" aria-hidden="true"></span
-                            >Girar 90°</button
-                        ><button class="btn btn-secondary" id="ed-lock">Bloquear</button
-                        ><button class="btn btn-secondary" id="ed-copy">Duplicar</button
-                        ><button class="btn btn-secondary" id="ed-delete">
-                            <span class="icon-mask icon-sm icon-trash" aria-hidden="true"></span
-                            >Eliminar
+                </div>
+                <div
+                    class="ed-panel"
+                    id="ed-panel-catalog"
+                    role="tabpanel"
+                    aria-labelledby="ed-tab-catalog"
+                    data-panel="catalog"
+                >
+                    <div class="ed-search">
+                        <span class="icon-mask icon-sm icon-search" aria-hidden="true"></span
+                        ><input
+                            id="ed-search"
+                            type="search"
+                            placeholder="Buscar mueble u objeto"
+                            aria-label="Buscar objeto"
+                            autocomplete="off"
+                        />
+                    </div>
+                    <select id="ed-category" aria-label="Categoría">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                    <button type="button" class="ed-button" id="ed-add">
+                        <span class="icon-mask icon-sm icon-plus" aria-hidden="true"></span
+                        ><span>Objeto a medida</span>
+                    </button>
+                    <div id="ed-tiles"></div>
+                    <p class="ed-hint">
+                        Pulsa para añadir o arrastra al plano. Medidas orientativas en cm.
+                    </p>
+                </div>
+                <div
+                    class="ed-panel"
+                    id="ed-panel-objects"
+                    role="tabpanel"
+                    aria-labelledby="ed-tab-objects"
+                    data-panel="objects"
+                    hidden
+                >
+                    <div class="ed-row">
+                        <button type="button" class="ed-button" id="ed-all">
+                            Seleccionar todo
+                        </button>
+                        <button type="button" class="ed-button" id="ed-multi" aria-pressed="false">
+                            <span
+                                class="icon-mask icon-sm icon-square-dashed-mouse-pointer"
+                                aria-hidden="true"
+                            ></span
+                            ><span>Selección múltiple</span>
                         </button>
                     </div>
-                    <label
-                        >Alinear al espacio<select
-                            class="form-control"
-                            id="ed-align"
-                            aria-label="Alinear al espacio"
-                        >
-                            <option value="">Elegir borde…</option>
-                            <option>Izquierda</option>
-                            <option>Centro horizontal</option>
-                            <option>Derecha</option>
-                            <option>Arriba</option>
-                            <option>Centro vertical</option>
-                            <option>Abajo</option>
-                        </select></label
+                    <ul id="ed-list" aria-label="Objetos del plano"></ul>
+                </div>
+                <div
+                    class="ed-panel"
+                    id="ed-panel-space"
+                    role="tabpanel"
+                    aria-labelledby="ed-tab-space"
+                    data-panel="space"
+                    hidden
+                >
+                    <h2>Medidas del espacio</h2>
+                    <div class="ed-grid3" id="ed-room">
+                        <label class="ed-field"
+                            ><span>Ancho</span
+                            ><input
+                                id="ed-room-width"
+                                type="number"
+                                step="0.1"
+                                inputmode="decimal"
+                                required
+                                min="0.1"
+                                max="100000"
+                                aria-label="Ancho del espacio, en centímetros" /></label
+                        ><label class="ed-field"
+                            ><span>Fondo</span
+                            ><input
+                                id="ed-room-depth"
+                                type="number"
+                                step="0.1"
+                                inputmode="decimal"
+                                required
+                                min="0.1"
+                                max="100000"
+                                aria-label="Fondo del espacio, en centímetros" /></label
+                        ><label class="ed-field"
+                            ><span>Alto</span
+                            ><input
+                                id="ed-room-height"
+                                type="number"
+                                step="0.1"
+                                inputmode="decimal"
+                                required
+                                min="0.1"
+                                max="100000"
+                                aria-label="Alto del espacio, en centímetros"
+                        /></label>
+                    </div>
+                    <label class="ed-check"
+                        ><input type="checkbox" id="ed-passage-on" /> Avisar de pasos
+                        estrechos</label
                     >
-                </details>
-            </aside>
-        </div></template
-    >
+                    <div class="ed-grid3" id="ed-passage-row">
+                        <label class="ed-field"
+                            ><span>Paso mínimo</span
+                            ><input
+                                id="ed-passage"
+                                type="number"
+                                step="0.1"
+                                inputmode="decimal"
+                                required
+                                min="0.1"
+                                max="100000"
+                                aria-label="Paso mínimo, en centímetros"
+                        /></label>
+                    </div>
+                    <h2>Puertas y ventanas</h2>
+                    <div class="ed-row">
+                        <button type="button" class="ed-button" id="ed-door">
+                            <span class="icon-mask icon-sm icon-door-open" aria-hidden="true"></span
+                            ><span>Puerta</span>
+                        </button>
+                        <button type="button" class="ed-button" id="ed-window">
+                            <span
+                                class="icon-mask icon-sm icon-app-window"
+                                aria-hidden="true"
+                            ></span
+                            ><span>Ventana</span>
+                        </button>
+                    </div>
+                    <ul id="ed-openings" aria-label="Puertas y ventanas"></ul>
+                </div>
+            </div>
+            <div class="ed-main">
+                <div
+                    id="ed-board"
+                    role="group"
+                    tabindex="0"
+                    aria-label="Plano interactivo"
+                    aria-describedby="ed-selection ed-instructions"
+                ></div>
+                <div id="ed-scene" hidden></div>
+                <div class="ed-float" id="ed-zoom">
+                    <button
+                        type="button"
+                        class="ed-icon"
+                        id="ed-less"
+                        aria-label="Alejar (-)"
+                        title="Alejar (-)"
+                    >
+                        <span
+                            class="icon-mask icon-sm icon-minus"
+                            aria-hidden="true"
+                        ></span></button
+                    ><button type="button" id="ed-percent" title="Ajustar vista (0)">100 %</button
+                    ><button
+                        type="button"
+                        class="ed-icon"
+                        id="ed-more"
+                        aria-label="Acercar (+)"
+                        title="Acercar (+)"
+                    >
+                        <span class="icon-mask icon-sm icon-plus" aria-hidden="true"></span></button
+                    ><button
+                        type="button"
+                        class="ed-icon"
+                        id="ed-fit"
+                        aria-label="Ajustar vista (0)"
+                        title="Ajustar vista (0)"
+                    >
+                        <span class="icon-mask icon-sm icon-scan" aria-hidden="true"></span></button
+                    ><button
+                        type="button"
+                        class="ed-icon"
+                        id="ed-viewmenu"
+                        aria-label="Rejilla y ajuste"
+                        title="Rejilla y ajuste"
+                        aria-expanded="false"
+                        aria-controls="ed-grid-menu"
+                    >
+                        <span class="icon-mask icon-sm icon-grid" aria-hidden="true"></span>
+                    </button>
+                    <div class="ed-menu" id="ed-grid-menu" hidden>
+                        <label class="ed-check"
+                            ><input type="checkbox" id="ed-grid-on" checked /> Mostrar
+                            rejilla</label
+                        >
+                        <label class="ed-check"
+                            ><input type="checkbox" id="ed-snap" /> Ajustar a la rejilla</label
+                        >
+                        <label class="ed-field"
+                            ><span>Paso (cm)</span
+                            ><input
+                                id="ed-step"
+                                type="number"
+                                min="0.1"
+                                max="100000"
+                                step="0.1"
+                                value="10"
+                        /></label>
+                    </div>
+                </div>
+                <div class="ed-status">
+                    <span id="ed-status"></span><span id="ed-occupancy"></span
+                    ><span id="ed-cursor" aria-hidden="true"></span>
+                </div>
+                <span class="sr-only" id="ed-selection" role="status" aria-atomic="true"></span>
+                <p class="sr-only" id="ed-instructions">
+                    Flechas para mover 1 cm, con Mayús 10 cm. Control y flechas desplazan la vista.
+                    R gira, Control D duplica, Suprimir elimina. Las coordenadas parten de la
+                    esquina superior izquierda. La pestaña Objetos permite seleccionar con teclado.
+                </p>
+            </div>
+            <div class="ed-side ed-right" data-panel="props">
+                <h2 class="ed-heading" id="ed-props-title">Resumen</h2>
+                <div id="ed-summary">
+                    <dl id="ed-facts"></dl>
+                    <h3>Avisos</h3>
+                    <ul id="ed-warnings"></ul>
+                </div>
+                <div id="ed-props" hidden>
+                    <div id="ed-single">
+                        <label class="ed-field"
+                            ><span>Nombre</span><input id="ed-o-name" maxlength="60" required
+                        /></label>
+                        <label class="ed-field"
+                            ><span>Tipo</span
+                            ><select id="ed-o-kind"></select
+                        ></label>
+                        <div class="ed-field">
+                            <span id="ed-color-label">Color</span>
+                            <div id="ed-colors" role="group" aria-labelledby="ed-color-label">
+                                <input type="color" id="ed-o-color" aria-label="Otro color" />
+                            </div>
+                        </div>
+                        <div class="ed-grid3">
+                            <label class="ed-field"
+                                ><span>Ancho</span
+                                ><input
+                                    id="ed-o-width"
+                                    type="number"
+                                    step="0.1"
+                                    inputmode="decimal"
+                                    required
+                                    min="0.1"
+                                    max="100000"
+                                    aria-label="Ancho del objeto, en centímetros" /></label
+                            ><label class="ed-field"
+                                ><span>Fondo</span
+                                ><input
+                                    id="ed-o-depth"
+                                    type="number"
+                                    step="0.1"
+                                    inputmode="decimal"
+                                    required
+                                    min="0.1"
+                                    max="100000"
+                                    aria-label="Fondo del objeto, en centímetros" /></label
+                            ><label class="ed-field"
+                                ><span>Alto</span
+                                ><input
+                                    id="ed-o-height"
+                                    type="number"
+                                    step="0.1"
+                                    inputmode="decimal"
+                                    required
+                                    min="0.1"
+                                    max="100000"
+                                    aria-label="Alto del objeto, en centímetros"
+                            /></label>
+                            <label class="ed-field"
+                                ><span>X</span
+                                ><input
+                                    id="ed-o-x"
+                                    type="number"
+                                    step="0.1"
+                                    inputmode="decimal"
+                                    required
+                                    min="-100000"
+                                    max="100000"
+                                    aria-label="Posición X del objeto, en centímetros" /></label
+                            ><label class="ed-field"
+                                ><span>Y</span
+                                ><input
+                                    id="ed-o-y"
+                                    type="number"
+                                    step="0.1"
+                                    inputmode="decimal"
+                                    required
+                                    min="-100000"
+                                    max="100000"
+                                    aria-label="Posición Y del objeto, en centímetros"
+                            /></label>
+                        </div>
+                    </div>
+                    <div class="ed-actions4">
+                        <button type="button" class="ed-button" id="ed-rotate">
+                            <span class="icon-mask icon-sm icon-rotate" aria-hidden="true"></span
+                            ><span>Girar 90°</span>
+                        </button>
+                        <button type="button" class="ed-button" id="ed-lock">
+                            <span class="icon-mask icon-sm icon-lock" aria-hidden="true"></span
+                            ><span>Bloquear</span>
+                        </button>
+                        <button type="button" class="ed-button" id="ed-copy">
+                            <span class="icon-mask icon-sm icon-copy" aria-hidden="true"></span
+                            ><span>Duplicar</span>
+                        </button>
+                        <button type="button" class="ed-button ed-danger" id="ed-delete">
+                            <span class="icon-mask icon-sm icon-trash" aria-hidden="true"></span
+                            ><span>Eliminar</span>
+                        </button>
+                    </div>
+                    <h3 id="ed-align-title">Alinear a la sala</h3>
+                    <div
+                        class="ed-icons"
+                        id="ed-align"
+                        role="group"
+                        aria-labelledby="ed-align-title"
+                    >
+                        <button
+                            type="button"
+                            class="ed-icon"
+                            data-align="x"
+                            data-edge="0"
+                            aria-label="Alinear a la izquierda"
+                            title="Alinear a la izquierda"
+                        >
+                            <span
+                                class="icon-mask icon-sm icon-align-start-vertical"
+                                aria-hidden="true"
+                            ></span></button
+                        ><button
+                            type="button"
+                            class="ed-icon"
+                            data-align="x"
+                            data-edge="1"
+                            aria-label="Alinear al centro horizontal"
+                            title="Alinear al centro horizontal"
+                        >
+                            <span
+                                class="icon-mask icon-sm icon-align-center-vertical"
+                                aria-hidden="true"
+                            ></span></button
+                        ><button
+                            type="button"
+                            class="ed-icon"
+                            data-align="x"
+                            data-edge="2"
+                            aria-label="Alinear a la derecha"
+                            title="Alinear a la derecha"
+                        >
+                            <span
+                                class="icon-mask icon-sm icon-align-end-vertical"
+                                aria-hidden="true"
+                            ></span></button
+                        ><button
+                            type="button"
+                            class="ed-icon"
+                            data-align="y"
+                            data-edge="0"
+                            aria-label="Alinear arriba"
+                            title="Alinear arriba"
+                        >
+                            <span
+                                class="icon-mask icon-sm icon-align-start-horizontal"
+                                aria-hidden="true"
+                            ></span></button
+                        ><button
+                            type="button"
+                            class="ed-icon"
+                            data-align="y"
+                            data-edge="1"
+                            aria-label="Alinear al centro vertical"
+                            title="Alinear al centro vertical"
+                        >
+                            <span
+                                class="icon-mask icon-sm icon-align-center-horizontal"
+                                aria-hidden="true"
+                            ></span></button
+                        ><button
+                            type="button"
+                            class="ed-icon"
+                            data-align="y"
+                            data-edge="2"
+                            aria-label="Alinear abajo"
+                            title="Alinear abajo"
+                        >
+                            <span
+                                class="icon-mask icon-sm icon-align-end-horizontal"
+                                aria-hidden="true"
+                            ></span>
+                        </button>
+                    </div>
+                    <div id="ed-distribute">
+                        <h3>Distribuir</h3>
+                        <div class="ed-icons">
+                            <button
+                                type="button"
+                                class="ed-icon"
+                                data-distribute="x"
+                                aria-label="Distribuir en horizontal"
+                                title="Distribuir en horizontal"
+                            >
+                                <span
+                                    class="icon-mask icon-sm icon-align-horizontal-distribute-center"
+                                    aria-hidden="true"
+                                ></span>
+                            </button>
+                            <button
+                                type="button"
+                                class="ed-icon"
+                                data-distribute="y"
+                                aria-label="Distribuir en vertical"
+                                title="Distribuir en vertical"
+                            >
+                                <span
+                                    class="icon-mask icon-sm icon-align-vertical-distribute-center"
+                                    aria-hidden="true"
+                                ></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ed-sheetbar">
+                <div id="ed-grip" aria-hidden="true"></div>
+                <strong id="ed-sheet-title"></strong>
+                <button
+                    type="button"
+                    class="ed-icon"
+                    id="ed-sheet-close"
+                    aria-label="Cerrar panel"
+                    title="Cerrar panel"
+                >
+                    <span class="icon-mask icon-sm icon-close" aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="ed-dock" role="toolbar" aria-label="Paneles del editor">
+                <button type="button" data-sheet="catalog" aria-expanded="false">
+                    <span class="icon-mask icon-armchair" aria-hidden="true"></span
+                    ><span>Catálogo</span></button
+                ><button type="button" data-sheet="objects" aria-expanded="false">
+                    <span class="icon-mask icon-list" aria-hidden="true"></span
+                    ><span>Objetos</span></button
+                ><button type="button" data-sheet="props" aria-expanded="false">
+                    <span class="icon-mask icon-sliders-horizontal" aria-hidden="true"></span
+                    ><span>Propiedades</span></button
+                ><button type="button" data-sheet="space" aria-expanded="false">
+                    <span class="icon-mask icon-ruler" aria-hidden="true"></span
+                    ><span>Espacio</span>
+                </button>
+            </div>
+        </div>
+    </template>
 </section>

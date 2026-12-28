@@ -1,12 +1,10 @@
-import { autoPanel } from "./auto-fit.js";
 import { backup } from "./backup.js";
-import { exportsPanel } from "./export.js";
-import { catalog } from "./catalog.js";
-import { openDB, insert, autosaver, save, create, listProjects, remove } from "../core/database.js";
+import { openWorkspace } from "./workspace.js";
+import { openDB, insert, save, create, listProjects, remove } from "../core/database.js";
 import { createProjectCard, renderRecentProjects } from "./recent-projects.js";
 import { getViewParams } from "../ui/navigation.js";
 import { showToast } from "../ui/toast.js";
-import { editor } from "../editor/controller.js";
+import { ask } from "../ui/dialog.js";
 const byId = (id) => document.getElementById(id);
 function fail(error) {
     console.error(error);
@@ -26,40 +24,81 @@ export async function makeProject(data) {
         fail(e);
     }
 }
+function copyOf(p) {
+    const now = Date.now();
+    const name = "Copia · " + p.name.slice(0, 72);
+    return { ...p, id: crypto.randomUUID(), createdAt: now, updatedAt: now, name };
+}
+// Devuelve false si se cancela, para no recargar ni mover el foco.
+const ACTIONS = {
+    async Renombrar(p) {
+        const name = await ask({
+            title: "Renombrar proyecto",
+            confirm: "Guardar",
+            input: { label: "Nombre del proyecto", value: p.name, maxLength: 80 }
+        });
+        if (!name) return false;
+        await save({ ...p, name });
+    },
+    Duplicar: (p) => insert([copyOf(p)]),
+    async Eliminar(p) {
+        const accepted = await ask({
+            title: "Eliminar proyecto",
+            text: `«${p.name}» se borrará definitivamente.`,
+            confirm: "Eliminar",
+            danger: true
+        });
+        if (!accepted) return false;
+        await remove(p);
+    }
+};
 function actions(p) {
-    const group = document.createElement("div");
-    group.className = "tools";
-    function action(label, fn) {
+    const menu = document.createElement("details");
+    menu.className = "card-menu";
+    const summary = document.createElement("summary");
+    summary.className = "icon-btn";
+    summary.setAttribute("aria-label", "Acciones de " + p.name);
+    summary.innerHTML = '<span class="icon-mask icon-more" aria-hidden="true"></span>';
+    const list = document.createElement("div");
+    list.className = "card-menu-list";
+    const open = document.createElement("a");
+    open.href = "#editor?proyecto=" + p.id;
+    open.textContent = "Abrir";
+    list.append(open);
+    for (const [label, run] of Object.entries(ACTIONS)) {
         const button = document.createElement("button");
-        button.className = "btn btn-secondary";
+        button.type = "button";
         button.textContent = label;
-        button.setAttribute("aria-label", label + " " + p.name);
+        if (label === "Eliminar") button.className = "is-danger";
         button.onclick = async () => {
+            menu.open = false;
+            summary.focus();
             try {
-                await fn();
+                if ((await run(p)) === false) return;
                 await refresh();
                 if (location.hash === "#proyectos") {
-                    const link = Array.from(document.querySelectorAll("#projects-grid a")).find(
-                        (a) => a.hash === "#editor?proyecto=" + p.id
+                    const link = document.querySelector(
+                        `#projects-grid [data-id="${p.id}"] summary`
                     );
-                    const target = link || byId("projects-search");
-                    target.focus();
+                    (link || byId("projects-search")).focus();
                 }
             } catch (e) {
                 fail(e);
             }
         };
-        group.append(button);
+        list.append(button);
     }
-    action("Renombrar", async () => {
-        const name = prompt("Nombre del proyecto", p.name)?.trim();
-        if (name) await save({ ...p, name: name.slice(0, 80) });
-    });
-    action("Duplicar", () => insert([create({ ...p, name: "Copia · " + p.name.slice(0, 72) })]));
-    action("Eliminar", () => {
-        if (confirm("¿Eliminar definitivamente «" + p.name + "»?")) return remove(p);
-    });
-    return group;
+    menu.append(summary, list);
+    return menu;
+}
+function closeMenus(event) {
+    const escape = event.type === "keydown";
+    if (escape && event.key !== "Escape") return;
+    for (const menu of document.querySelectorAll(".card-menu[open]")) {
+        if (!escape && menu.contains(event.target)) continue;
+        menu.open = false;
+        if (escape) menu.querySelector("summary").focus();
+    }
 }
 let projects = [];
 function display() {
@@ -77,16 +116,17 @@ function display() {
     const summary = filtered.length === 1 ? "1 proyecto" : filtered.length + " proyectos";
     if (count.textContent !== summary) count.textContent = summary;
     byId("projects-empty").hidden = !!projects.length;
-    grid.hidden = !projects.length;
+    byId("projects-no-results").hidden = !projects.length || !!filtered.length;
+    grid.hidden = !filtered.length;
     grid.replaceChildren(
         ...filtered.map((p) => {
             const box = document.createElement("div");
+            box.className = "project-item";
+            box.dataset.id = p.id;
             box.append(createProjectCard(p, "h2"), actions(p));
             return box;
         })
     );
-    if (!filtered.length && projects.length)
-        grid.textContent = "Sin coincidencias. Prueba otro nombre.";
 }
 export async function refresh() {
     const route = location.hash;
@@ -98,17 +138,22 @@ export async function refresh() {
     const root = byId("workspace");
     root.replaceChildren();
     root.onkeydown = null;
+    delete document.body.dataset.route;
     if (route.split("?")[0] !== "#editor") return;
     const p = projects.find((item) => item.id === getViewParams().get("proyecto"));
-    byId("editor-view").querySelector("h1").textContent = p?.name || "Planificador visual";
+    const title = byId("editor-view").querySelector("h1");
+    if (title) title.textContent = p?.name || "Planificador visual";
     if (!p) {
         root.innerHTML = '<a class="btn btn-primary" href="#nuevo-proyecto">Crear un espacio</a>';
         return;
     }
-    const api = editor(root, p, autosaver(p));
-    catalog(api);
-    exportsPanel(api);
-    autoPanel(api);
+    document.body.dataset.route = "editor";
+    try {
+        openWorkspace(root, p);
+    } catch (e) {
+        delete document.body.dataset.route;
+        throw e;
+    }
 }
 export async function initLibrary() {
     for (const key of ["search", "sort"]) {
@@ -119,6 +164,8 @@ export async function initLibrary() {
     try {
         await openDB();
         backup(refresh);
+        document.addEventListener("click", closeMenus);
+        document.addEventListener("keydown", closeMenus);
         window.addEventListener("hashchange", () => refresh().catch(fail));
         await refresh();
     } catch (e) {

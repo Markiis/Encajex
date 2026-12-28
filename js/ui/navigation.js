@@ -7,7 +7,8 @@ const VIEWS = Object.freeze({
     "nuevo-proyecto": "Nuevo proyecto",
     editor: "Planificador visual",
     ayuda: "Ayuda",
-    configuracion: "Configuración"
+    configuracion: "Configuración",
+    compartido: "Plano compartido"
 });
 
 let previousRoute = null;

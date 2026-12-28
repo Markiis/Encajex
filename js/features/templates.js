@@ -1,27 +1,6 @@
 import { createIcon } from "../ui/icon.js";
+import { createProjectPreview } from "../ui/thumbnail.js";
 const TEMPLATE_URL = new URL("../../data/templates.json", import.meta.url);
-
-const VALID_COLORS = new Set([
-    "violet",
-    "blue",
-    "amber",
-    "green",
-    "pink",
-    "cyan",
-    "slate",
-    "neutral"
-]);
-
-const VALID_ICONS = new Set([
-    "bed-double",
-    "sofa",
-    "car",
-    "warehouse",
-    "monitor",
-    "box",
-    "package",
-    "square"
-]);
 
 let templates = [];
 
@@ -51,30 +30,12 @@ function hasDimensions(template) {
 }
 
 function createTemplatePreview(template) {
+    if (hasDimensions(template)) return createProjectPreview(template, []);
+
     const preview = document.createElement("div");
-    preview.className = "template-preview";
+    preview.className = "recent-preview template-blank";
     preview.setAttribute("aria-hidden", "true");
-
-    const shape = document.createElement("div");
-    shape.className = "template-shape";
-
-    if (hasDimensions(template)) {
-        const maxWidth = 160;
-        const maxHeight = 105;
-
-        const scale = Math.min(maxWidth / template.width, maxHeight / template.depth);
-
-        shape.style.width = `${template.width * scale}px`;
-        shape.style.height = `${template.depth * scale}px`;
-    } else {
-        shape.classList.add("template-shape-custom");
-    }
-
-    const iconName = VALID_ICONS.has(template.icon) ? template.icon : "square";
-
-    shape.append(createIcon(iconName, ""));
-    preview.append(shape);
-
+    preview.append(createIcon("plus", "icon-lg"));
     return preview;
 }
 
@@ -99,14 +60,7 @@ function createTemplateContent(template) {
 
     dimensions.append(createIcon("ruler", "icon-sm"), document.createTextNode(dimensionText));
 
-    const action = document.createElement("span");
-    action.className = "template-link";
-
-    const actionText = hasDimensions(template) ? "Usar plantilla" : "Crear desde cero";
-
-    action.append(document.createTextNode(actionText), createIcon("arrow-right", "icon-sm"));
-
-    content.append(name, description, dimensions, action);
+    content.append(name, description, dimensions);
 
     return content;
 }
@@ -114,9 +68,7 @@ function createTemplateContent(template) {
 function createTemplateCard(template) {
     const card = document.createElement("a");
 
-    const color = VALID_COLORS.has(template.color) ? template.color : "neutral";
-
-    card.className = `template-card template-${color}`;
+    card.className = "template-card";
 
     card.href = `#nuevo-proyecto?plantilla=${encodeURIComponent(template.id)}`;
 

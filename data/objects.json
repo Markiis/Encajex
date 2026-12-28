@@ -1,38 +1,71 @@
 {
     "Dormitorio": [
-        ["Cama doble", 150, 200],
-        ["Cama individual", 90, 190],
-        ["Mesilla", 45, 40],
-        ["Armario", 180, 60],
-        ["Cómoda", 100, 45],
-        ["Cuna", 65, 125]
+        ["Cama king size", 180, 200, 55, "bed-double"],
+        ["Cama doble", 150, 200, 55, "bed-double"],
+        ["Cama individual", 90, 200, 50, "bed-single"],
+        ["Litera", 100, 200, 165, "bunk-bed"],
+        ["Cuna", 70, 130, 95, "crib"],
+        ["Mesilla", 45, 40, 55, "nightstand"],
+        ["Armario de 2 puertas", 100, 60, 220, "wardrobe"],
+        ["Armario grande", 200, 60, 236, "wardrobe"],
+        ["Cómoda", 100, 48, 90, "dresser"]
     ],
     "Salón": [
-        ["Sofá", 210, 90],
-        ["Sillón", 85, 85],
-        ["Mesa de centro", 110, 55],
-        ["Mueble de TV", 160, 40],
-        ["Estantería", 80, 30],
-        ["Mesa de comedor", 150, 90]
+        ["Sofá de 3 plazas", 220, 95, 85, "sofa"],
+        ["Sofá de 2 plazas", 170, 90, 85, "sofa"],
+        ["Sillón", 85, 90, 95, "armchair"],
+        ["Mesa de centro", 110, 60, 45, "coffee-table"],
+        ["Mueble de TV", 160, 40, 110, "tv"],
+        ["Estantería", 80, 30, 200, "shelf"],
+        ["Librería baja", 120, 35, 90, "shelf"],
+        ["Piano vertical", 150, 60, 120, "piano"],
+        ["Lámpara de pie", 40, 40, 165, "lamp"],
+        ["Planta", 45, 45, 100, "plant"]
+    ],
+    "Comedor y cocina": [
+        ["Mesa de comedor", 160, 90, 76, "dining-table"],
+        ["Mesa redonda", 110, 110, 76, "round-table"],
+        ["Silla de comedor", 45, 50, 90, "chair"],
+        ["Banco", 120, 40, 45, "bench"],
+        ["Taburete", 38, 38, 65, "stool"],
+        ["Frigorífico", 60, 65, 185, "fridge"],
+        ["Frigorífico americano", 91, 72, 179, "fridge"],
+        ["Horno con encimera", 60, 60, 90, "oven"],
+        ["Placa de cocción", 60, 60, 90, "hob"],
+        ["Fregadero", 80, 60, 90, "kitchen-sink"],
+        ["Lavavajillas", 60, 60, 85, "dishwasher"],
+        ["Encimera", 120, 60, 90, "counter"]
+    ],
+    "Baño": [
+        ["Lavabo", 60, 46, 85, "sink"],
+        ["Inodoro", 37, 65, 80, "toilet"],
+        ["Bidé", 36, 55, 40, "bidet"],
+        ["Ducha", 90, 90, 200, "shower"],
+        ["Bañera", 170, 75, 55, "bathtub"],
+        ["Lavadora", 60, 60, 85, "washer"]
     ],
     "Oficina": [
-        ["Escritorio", 120, 60],
-        ["Silla", 50, 50],
-        ["Cajonera", 40, 55],
-        ["Impresora", 45, 35]
+        ["Escritorio", 120, 60, 75, "desk"],
+        ["Escritorio amplio", 160, 80, 75, "desk"],
+        ["Silla de oficina", 62, 62, 110, "office-chair"],
+        ["Cajonera", 42, 57, 65, "drawers"],
+        ["Impresora", 45, 37, 30, "printer"]
     ],
-    "Cocina y baño": [
-        ["Lavadora", 60, 60],
-        ["Nevera", 70, 70],
-        ["Lavabo", 60, 45],
-        ["Ducha", 90, 90]
+    "Exterior y garaje": [
+        ["Coche compacto", 180, 430, 150, "car"],
+        ["Coche familiar", 185, 480, 148, "car"],
+        ["Moto", 80, 210, 115, "motorbike"],
+        ["Bicicleta", 60, 180, 110, "bicycle"],
+        ["Palé europeo", 80, 120, 15, "pallet"],
+        ["Banco de jardín", 150, 60, 45, "bench"]
     ],
     "Transporte": [
-        ["Maleta", 70, 45],
-        ["Caja", 40, 30],
-        ["Bicicleta", 180, 60],
-        ["Palé", 120, 80],
-        ["Coche", 430, 180],
-        ["Mochila", 35, 25]
+        ["Maleta grande", 52, 75, 31, "suitcase"],
+        ["Maleta de cabina", 40, 55, 20, "suitcase"],
+        ["Mochila", 32, 25, 45, "backpack"],
+        ["Caja pequeña", 40, 30, 30, "box"],
+        ["Caja grande", 60, 40, 40, "box"],
+        ["Nevera portátil", 55, 35, 40, "cooler"],
+        ["Carrito de bebé", 60, 95, 105, "stroller"]
     ]
 }

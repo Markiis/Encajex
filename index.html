@@ -29,6 +29,7 @@
         <link rel="stylesheet" href="css/home.css" />
         <link rel="stylesheet" href="css/pages.css" />
         <link rel="stylesheet" href="css/responsive.css" />
+        <link rel="stylesheet" href="css/print.css" media="print" />
     </head>
 
     <body>
@@ -72,15 +73,15 @@
                 </nav>
 
                 <div class="header-actions">
-                    <div class="theme-selector">
-                        <label class="sr-only" for="header-theme"> Apariencia </label>
-
-                        <select class="form-control" id="header-theme" data-theme-select>
-                            <option value="light">Claro</option>
-                            <option value="dark">Oscuro</option>
-                            <option value="system">Sistema</option>
-                        </select>
-                    </div>
+                    <button
+                        class="icon-btn theme-toggle"
+                        type="button"
+                        data-theme-toggle
+                        aria-label="Cambiar a tema oscuro"
+                    >
+                        <span class="icon-mask icon-moon theme-icon-dark" aria-hidden="true"></span>
+                        <span class="icon-mask icon-sun theme-icon-light" aria-hidden="true"></span>
+                    </button>
 
                     <a
                         class="icon-btn"
@@ -93,7 +94,7 @@
                     </a>
 
                     <a
-                        class="btn btn-primary header-new-project"
+                        class="btn btn-primary btn-sm header-new-project"
                         href="#nuevo-proyecto"
                         data-view="nuevo-proyecto"
                     >
@@ -122,9 +123,9 @@
 
                 <div class="home-view" id="home-view">
                     <template data-fragment="hero"></template>
+                    <template data-fragment="recent"></template>
                     <template data-fragment="modes"></template>
                     <template data-fragment="templates"></template>
-                    <template data-fragment="recent"></template>
                 </div>
                 <template data-fragment="projects"></template>
                 <template data-fragment="create"></template>
@@ -132,6 +133,7 @@
                 <template data-fragment="editor"></template>
                 <template data-fragment="help"></template>
                 <template data-fragment="settings"></template>
+                <template data-fragment="shared"></template>
             </div>
         </main>
 

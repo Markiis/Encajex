@@ -1,4 +1,3 @@
-import { createIcon } from "../ui/icon.js";
 import { createProjectPreview } from "../ui/thumbnail.js";
 const RECENT_PROJECT_LIMIT = 4;
 
@@ -48,16 +47,6 @@ function formatDate(project) {
     return timestamp ? dateFormatter.format(timestamp) : "Sin fecha";
 }
 
-function createMetaItem(iconName, text) {
-    const item = document.createElement("span");
-
-    item.className = "recent-card-meta-item";
-
-    item.append(createIcon(iconName), document.createTextNode(text));
-
-    return item;
-}
-
 function createProjectContent(project, heading) {
     const content = document.createElement("div");
     content.className = "recent-card-content";
@@ -69,27 +58,14 @@ function createProjectContent(project, heading) {
 
     const dimensions = document.createElement("p");
     dimensions.className = "recent-card-dimensions";
+    dimensions.textContent = `${project.width} × ${project.depth} cm`;
 
-    dimensions.append(
-        createIcon("ruler"),
-        document.createTextNode(`${project.width} × ${project.depth} cm`)
-    );
-
-    const objects = getProjectObjects(project);
-
-    const objectText = objects.length === 1 ? "1 objeto" : `${objects.length} objetos`;
-
-    const meta = document.createElement("div");
+    const count = getProjectObjects(project).length;
+    const meta = document.createElement("p");
     meta.className = "recent-card-meta";
+    meta.textContent = `${count === 1 ? "1 objeto" : count + " objetos"} · ${formatDate(project)}`;
 
-    meta.append(createMetaItem("box", objectText), createMetaItem("clock", formatDate(project)));
-
-    const action = document.createElement("span");
-    action.className = "recent-card-link";
-
-    action.append(document.createTextNode("Abrir proyecto"), createIcon("arrow-right"));
-
-    content.append(title, dimensions, meta, action);
+    content.append(title, dimensions, meta);
 
     return content;
 }
@@ -110,35 +86,17 @@ export function createProjectCard(project, heading = "h3") {
 
 export function renderRecentProjects(projects = []) {
     const grid = document.getElementById("recent-grid");
-    const empty = document.getElementById("recent-empty");
+    const section = document.getElementById("home-projects");
 
-    if (!grid || !empty) {
+    if (!grid || !section) {
         return;
     }
 
-    const recentProjects = Array.isArray(projects)
-        ? projects
-              .filter(isValidProject)
-              .sort((a, b) => getModifiedTimestamp(b) - getModifiedTimestamp(a))
-              .slice(0, RECENT_PROJECT_LIMIT)
-        : [];
+    const recent = projects
+        .filter(isValidProject)
+        .sort((a, b) => getModifiedTimestamp(b) - getModifiedTimestamp(a))
+        .slice(0, RECENT_PROJECT_LIMIT);
 
-    grid.replaceChildren();
-
-    const hasProjects = recentProjects.length > 0;
-
-    empty.hidden = hasProjects;
-    grid.hidden = !hasProjects;
-
-    if (!hasProjects) {
-        return;
-    }
-
-    const fragment = document.createDocumentFragment();
-
-    recentProjects.forEach((project) => {
-        fragment.append(createProjectCard(project));
-    });
-
-    grid.append(fragment);
+    section.hidden = recent.length === 0;
+    grid.replaceChildren(...recent.map((project) => createProjectCard(project)));
 }

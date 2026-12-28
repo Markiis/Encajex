@@ -1,0 +1,39 @@
+<section class="page-view" id="shared-view" data-page="compartido" hidden>
+    <div class="page-header">
+        <div class="page-header-row">
+            <h1 class="page-title" id="shared-title">Plano compartido</h1>
+
+            <button class="btn btn-primary" type="button" id="shared-save" hidden>
+                <span class="icon-mask icon-save" aria-hidden="true"></span>
+                Guardar en mis proyectos
+            </button>
+        </div>
+
+        <p class="page-description" id="shared-summary" role="status"></p>
+    </div>
+
+    <div class="shared-content" id="shared-content" hidden>
+        <figure class="shared-figure">
+            <div class="space-preview" id="shared-plan"></div>
+            <figcaption>Plano</figcaption>
+        </figure>
+
+        <figure class="shared-figure">
+            <div class="space-preview" id="shared-3d"></div>
+            <figcaption>Vista 3D</figcaption>
+        </figure>
+
+        <section class="card shared-objects" aria-labelledby="shared-objects-title">
+            <h2 class="card-title" id="shared-objects-title">Objetos</h2>
+            <ul id="shared-list"></ul>
+        </section>
+    </div>
+
+    <div class="page-empty" id="shared-error" hidden>
+        <h2 class="page-empty-title">Este enlace no se puede abrir</h2>
+        <p class="page-empty-description">
+            Está incompleto o dañado. Pide que te lo envíen de nuevo. No se ha guardado nada.
+        </p>
+        <a class="btn btn-primary" href="#inicio">Ir al inicio</a>
+    </div>
+</section>

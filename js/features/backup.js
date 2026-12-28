@@ -2,8 +2,14 @@ import { makeBackup, readBackup } from "../core/backup-zip.js";
 import { download } from "./export.js";
 import { decode } from "../core/validation.js";
 import { listProjects, insert } from "../core/database.js";
+import { showToast } from "../ui/toast.js";
+import { ask } from "../ui/dialog.js";
+
+const notify = (title, type = "error") => showToast({ title, type, duration: 8000 });
+
 export function backup(refresh) {
-    const [save, load] = document.querySelectorAll("#settings-view button");
+    const save = document.querySelector("#backup-save");
+    const load = document.querySelector("#backup-load");
     save.disabled = load.disabled = false;
     save.onclick = async () => {
         try {
@@ -16,7 +22,7 @@ export function backup(refresh) {
                     ".zip"
             );
         } catch (error) {
-            alert(error instanceof RangeError ? error.message : "No se pudo crear la copia ZIP.");
+            notify(error instanceof RangeError ? error.message : "No se pudo crear la copia ZIP.");
         } finally {
             save.disabled = false;
         }
@@ -30,18 +36,18 @@ export function backup(refresh) {
                 const file = input.files[0];
                 if (!file) return;
                 const projects = decode(await readBackup(file));
-                if (!projects.length) return alert("Copia vacía");
-                if (
-                    !confirm(
-                        "¿Añadir " + projects.length + " proyecto(s) como copias independientes?"
-                    )
-                )
-                    return;
+                if (!projects.length) return notify("La copia está vacía", "warning");
+                const accepted = await ask({
+                    title: "Restaurar copia",
+                    text: `Se añadirán ${projects.length} proyecto(s) como copias independientes.`,
+                    confirm: "Añadir"
+                });
+                if (!accepted) return;
                 await insert(projects);
                 await refresh();
                 location.hash = "proyectos";
             } catch {
-                alert(
+                notify(
                     "No se pudo restaurar. Comprueba el formato ZIP o JSON de Encajex, el límite de 50 MB sin comprimir y el espacio disponible."
                 );
             }

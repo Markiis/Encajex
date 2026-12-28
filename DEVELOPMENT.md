@@ -127,3 +127,27 @@ No había un dispositivo móvil físico disponible ni acceso a Safari nativo en 
 - Configuración descarga una copia ZIP con fecha y una entrada proyectos.json. js/core/backup-zip.js usa DEFLATE nativo cuando resulta más pequeño, con alternativa sin compresión. La lectura comprueba estructura, nombre, tamaño, CRC y formato de datos. Límite de 50 MB sin comprimir. Se admite el ZIP original de Encajex y los JSON anteriores. El editor conserva SVG, PNG y JSON individual. Se actualizó la precarga offline.
 - Pruebas en Chrome, Firefox y WebKit. En cada entorno se importaron dos demos JSON, se descargó el ZIP y se restauró sin conexión. Se comprobaron cuatro proyectos tras restaurar y la descarga de un JSON individual. Windows pudo abrir los tres ZIP y leer ambos proyectos. Sin desbordamiento de portada a 320, 390, 768, 1024 y 1280 px.
 - tests/zip.test.js cubre restauración, tildes, archivos dañados, tamaño y compatibilidad anterior. ESLint, Stylelint y 25 pruebas correctas. Coste acumulado 0 €. Sin publicación. Persisten las limitaciones de dispositivos físicos y Safari nativo documentadas en 1.1.1.
+
+## 2.0.0 · 28 de diciembre de 2026
+
+### Cambios principales
+
+- Catálogo de 55 objetos en data/objects.json, con tipo (`kind`) y altura. js/core/furniture.js dibuja cada tipo en el plano y en 3D.
+- Puertas y ventanas en js/core/openings.js. Una puerta queda bloqueada si un mueble invade su barrido o la franja de paso. Tocar el borde no bloquea.
+- Paso mínimo en js/core/passages.js. Solo avisa de huecos entre 30 cm y el paso definido.
+- Guías de alineación y distancias libres en js/core/guides.js. Se calculan en milímetros enteros.
+- Vista 3D orbitable en js/core/scene.js y js/features/view3d.js. No modifica el proyecto.
+- Enlace compartido en js/core/share.js. El plano se codifica dentro del propio enlace, sin servidor.
+- Informe imprimible en js/features/report.js y css/print.css.
+- Diálogos propios en js/ui/dialog.js, sin alert, confirm ni prompt.
+- Editor montado desde js/features/workspace.js. Se eliminan js/editor/controls.js y js/editor/drag.js.
+- Los campos nuevos de Proyecto son opcionales. databaseVersion sigue en 1 y el formato de copia en `encajex: 1`.
+
+### Pruebas
+
+- 60 pruebas de Node correctas. ESLint y Stylelint sin errores.
+- En Chromium se comprobó edición, dos pestañas, copiar objetos entre proyectos, enlace compartido, recarga sin conexión, copia ZIP y restauración, apertura de un plano con formato 1.2 y generación de PDF desde el informe.
+
+### Sin comprobar
+
+Safari, Firefox, móviles físicos y lector de pantalla en esta versión.

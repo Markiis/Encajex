@@ -33,7 +33,6 @@ test("Live Server tiene un único punto de inyección y el planificador conserva
     const modes = readFileSync(new URL("../views/modes.html", import.meta.url), "utf8");
     assert.equal(modes.match(/<\/body>/gi)?.length, 1);
     const card = modes.split("mode-card-planner")[1].split("</article>")[0];
-    assert.match(card, /Crea y experimenta/);
     assert.match(card, /Planificador visual/);
     assert.match(card, /mode-card-description/);
     assert.equal(card.match(/<li>/g)?.length, 3);

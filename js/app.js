@@ -9,6 +9,8 @@ import { initTemplates } from "./features/templates.js";
 import { initLibrary, makeProject } from "./features/library.js";
 import { initProjectForms } from "./features/projects.js";
 import { initQuickCheck } from "./features/quick-check.js";
+import { initHome } from "./features/home.js";
+import { initShared } from "./features/shared.js";
 
 function initAppInformation() {
     const version = document.getElementById("settings-version");
@@ -26,10 +28,12 @@ async function initApp() {
     await initTemplates();
 
     initProjectForms(makeProject);
-    initQuickCheck();
+    initQuickCheck(makeProject);
     initAppInformation();
     initNavigation();
     await initLibrary();
+    initShared();
+    initHome(makeProject);
 
     console.info(`${APP_CONFIG.name} v${APP_CONFIG.version} iniciado correctamente.`);
 }

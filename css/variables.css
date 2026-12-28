@@ -10,22 +10,22 @@
     --color-secondary: #3b82f6;
 
     /* Fondos y superficies */
-    --color-background: #f8fafc;
+    --color-background: #f7f7f9;
     --color-surface: #fff;
-    --color-surface-hover: #f1f5f9;
-    --color-surface-active: #e2e8f0;
-    --color-editor-background: #f1f5f9;
+    --color-surface-hover: #f1f1f5;
+    --color-surface-active: #e6e6ec;
+    --color-editor-background: #f1f1f5;
     --color-overlay: rgb(15 23 42 / 50%);
 
     /* Textos */
-    --color-text: #0f172a;
-    --color-text-secondary: #475569;
-    --color-text-muted: #5c6e86;
+    --color-text: #14151f;
+    --color-text-secondary: #474a5a;
+    --color-text-muted: #62657a;
     --color-text-inverse: #fff;
 
     /* Bordes */
-    --color-border: #e2e8f0;
-    --color-border-strong: #cbd5e1;
+    --color-border: #e3e3e9;
+    --color-border-strong: #c7c8d2;
     --color-border-focus: #7c3aed;
 
     /* Estados */
@@ -43,16 +43,16 @@
     --color-info-text: #1e40af;
 
     /* Editor visual */
-    --color-grid: #e2e8f0;
-    --color-grid-major: #cbd5e1;
+    --color-grid: #e7e7ee;
+    --color-grid-major: #d3d4de;
     --color-space: #fff;
-    --color-space-border: #334155;
+    --color-space-border: #33364a;
     --color-object: #c4b5fd;
     --color-object-border: #7c3aed;
     --color-object-selected: #ddd6fe;
     --color-selection: #7c3aed;
     --color-collision: #ef4444;
-    --color-measurement: #475569;
+    --color-measurement: #565a6e;
     --color-guide: #3b82f6;
 
     /* Tipografías */
@@ -101,15 +101,15 @@
     --radius-xs: 4px;
     --radius-sm: 6px;
     --radius-md: 8px;
-    --radius-lg: 12px;
-    --radius-xl: 16px;
-    --radius-2xl: 24px;
+    --radius-lg: 10px;
+    --radius-xl: 12px;
+    --radius-2xl: 16px;
     --radius-full: 9999px;
 
     /* Sombras */
-    --shadow-xs: 0 1px 2px rgb(15 23 42 / 5%);
+    --shadow-xs: 0 1px 2px rgb(20 21 31 / 4%);
     --shadow-sm: 0 2px 6px rgb(15 23 42 / 8%);
-    --shadow-md: 0 4px 12px rgb(15 23 42 / 10%);
+    --shadow-md: 0 4px 14px rgb(20 21 31 / 8%);
     --shadow-lg: 0 8px 24px rgb(15 23 42 / 12%);
     --shadow-xl: 0 16px 40px rgb(15 23 42 / 15%);
     --shadow-focus: 0 0 0 3px rgb(124 58 237 / 20%);
@@ -124,17 +124,21 @@
     --icon-size-xl: 32px;
 
     /* Dimensiones de la interfaz */
-    --header-height: 72px;
+    --header-height: 60px;
     --toolbar-height: 56px;
     --statusbar-height: 36px;
     --sidebar-width: 260px;
     --properties-width: 280px;
-    --container-max-width: 1440px;
+    --container-max-width: 1200px;
 
     /* Transiciones */
-    --transition-fast: 120ms ease;
-    --transition-normal: 200ms ease;
-    --transition-slow: 350ms ease;
+    --transition-fast: 120ms ease-out;
+    --transition-normal: 180ms ease-out;
+    --transition-slow: 200ms ease-out;
+
+    /* Acento usado como texto o trazo sobre superficies neutras */
+    --color-accent-text: #6d28d9;
+    --color-line: var(--color-border);
 
     /* Capas de interfaz */
     --z-base: 1;
@@ -179,22 +183,23 @@
     --color-secondary: #60a5fa;
 
     /* Fondos y superficies */
-    --color-background: #0f172a;
-    --color-surface: #1e293b;
-    --color-surface-hover: #293548;
-    --color-surface-active: #334155;
-    --color-editor-background: #111827;
+    --color-background: #101117;
+    --color-surface: #181a22;
+    --color-surface-hover: #22242f;
+    --color-surface-active: #2d303d;
+    --color-editor-background: #13141b;
     --color-overlay: rgb(0 0 0 / 65%);
+    --color-accent-text: #b7a0fb;
 
     /* Textos */
-    --color-text: #f8fafc;
-    --color-text-secondary: #cbd5e1;
-    --color-text-muted: #94a3b8;
+    --color-text: #f3f3f7;
+    --color-text-secondary: #c3c5d1;
+    --color-text-muted: #979aab;
     --color-text-inverse: #fff;
 
     /* Bordes */
-    --color-border: #334155;
-    --color-border-strong: #64748b;
+    --color-border: #2a2c38;
+    --color-border-strong: #565a6c;
     --color-border-focus: #a78bfa;
 
     /* Estados */
@@ -212,16 +217,16 @@
     --color-info-text: #dbeafe;
 
     /* Editor visual */
-    --color-grid: #263449;
-    --color-grid-major: #3b4a60;
-    --color-space: #1e293b;
-    --color-space-border: #94a3b8;
+    --color-grid: #232530;
+    --color-grid-major: #343746;
+    --color-space: #181a22;
+    --color-space-border: #a0a3b4;
     --color-object: #4c3575;
     --color-object-border: #a78bfa;
     --color-object-selected: #5b408c;
     --color-selection: #a78bfa;
     --color-collision: #f87171;
-    --color-measurement: #cbd5e1;
+    --color-measurement: #b9bccb;
     --color-guide: #60a5fa;
 
     /* Sombras */

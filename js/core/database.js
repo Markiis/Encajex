@@ -57,7 +57,18 @@ export const insert = (items) =>
     transaction("readwrite", (s) => {
         for (const p of items) s.add(p);
     });
-export function create({ name, width, depth, objects = [] }) {
+export function create({ name, width, depth, objects = [], height, passage, openings }) {
     const now = Date.now();
-    return { id: crypto.randomUUID(), createdAt: now, updatedAt: now, name, width, depth, objects };
+    const project = {
+        id: crypto.randomUUID(),
+        createdAt: now,
+        updatedAt: now,
+        name,
+        width,
+        depth,
+        objects
+    };
+    for (const [key, value] of Object.entries({ height, passage, openings }))
+        if (value !== undefined) project[key] = value;
+    return project;
 }

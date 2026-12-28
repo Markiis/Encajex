@@ -1,128 +1,134 @@
-import { preview } from "../ui/preview.js";
+import { draw } from "../editor/renderer.js";
 import { getTemplates, getTemplateById } from "./templates.js";
 import { showToast } from "../ui/toast.js";
 
+const DEFAULT_HEIGHT = 250;
+
+const byId = (id) => document.getElementById(id);
+
 function getProjectFields() {
     return {
-        form: document.getElementById("new-project-form"),
-        name: document.getElementById("new-project-name"),
-        template: document.getElementById("new-project-template"),
-        width: document.getElementById("new-project-width"),
-        depth: document.getElementById("new-project-depth")
+        form: byId("new-project-form"),
+        choices: byId("new-project-templates"),
+        name: byId("new-project-name"),
+        width: byId("new-project-width"),
+        depth: byId("new-project-depth"),
+        height: byId("new-project-height")
     };
 }
 
-function populateTemplateSelector() {
-    const { template: selector } = getProjectFields();
-
-    if (!selector) {
-        return;
-    }
-
-    const templates = getTemplates();
-
-    const fragment = document.createDocumentFragment();
-
-    const customOption = document.createElement("option");
-
-    customOption.value = "custom";
-    customOption.textContent = "Personalizado";
-
-    fragment.append(customOption);
-
-    templates.forEach((template) => {
-        if (template.id === "custom") {
-            return;
-        }
-
-        const option = document.createElement("option");
-
-        option.value = template.id;
-        option.textContent = template.name;
-
-        fragment.append(option);
+// Los huecos de la plantilla se conservan aunque la pared nueva sea más corta.
+export function fitOpenings(openings = [], width, depth) {
+    return openings.map((opening) => {
+        const wall = opening.wall === "top" || opening.wall === "bottom" ? width : depth;
+        const size = Math.min(opening.width, wall);
+        const offset = Math.round(Math.max(0, Math.min(opening.offset, wall - size)) * 10) / 10;
+        return { ...opening, width: size, offset };
     });
+}
 
-    selector.replaceChildren(fragment);
+let selected = "custom";
+
+function selectedTemplate() {
+    return getTemplateById(selected) ?? { id: "custom" };
 }
 
 function refresh() {
     const { width, depth } = getProjectFields();
-    preview(document.querySelector("#new-project-preview"), +width.value, +depth.value);
+    const node = byId("new-project-preview");
+    const w = +width.value,
+        d = +depth.value;
+    if (!(width.checkValidity() && depth.checkValidity() && w > 0 && d > 0)) {
+        node.innerHTML =
+            '<p class="space-preview-message">Introduce las medidas para ver tu espacio.</p>';
+        return;
+    }
+    const openings = fitOpenings(selectedTemplate().openings, w, d);
+    node.innerHTML = draw(
+        { width: w, depth: d, objects: [], openings },
+        { theme: "app", px: Math.min(node.clientWidth, 400) - 130 }
+    ).svg;
 }
+
 function applyTemplate(templateId) {
     const fields = getProjectFields();
+    const previous = selectedTemplate();
     const template = getTemplateById(templateId);
+    selected = template?.id ?? "custom";
 
-    if (!fields.form) {
-        return;
+    const radio = fields.choices.querySelector(`input[value="${selected}"]`);
+    if (radio) radio.checked = true;
+
+    fields.width.value = template?.width ?? "";
+    fields.depth.value = template?.depth ?? "";
+    fields.height.value = template?.height ?? "";
+
+    if (!fields.name.value.trim() || fields.name.value === previous.name) {
+        fields.name.value = selected === "custom" ? "" : template.name;
     }
-
-    if (!template || templateId === "custom") {
-        fields.template.value = "custom";
-        fields.width.value = "";
-        fields.depth.value = "";
-        refresh();
-
-        return;
-    }
-
-    fields.template.value = template.id;
-    fields.width.value = template.width ?? "";
-    fields.depth.value = template.depth ?? "";
     refresh();
+}
+
+function createChoice(template) {
+    const label = document.createElement("label");
+    label.className = "choice";
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "template";
+    input.value = template.id;
+    const name = document.createElement("strong");
+    name.textContent = template.name;
+    const size = document.createElement("span");
+    size.textContent = template.width ? `${template.width} × ${template.depth}` : "A tu medida";
+    label.append(input, name, size);
+    return label;
 }
 
 export function prepareNewProject(templateId = null) {
     const fields = getProjectFields();
-
-    if (!fields.form) {
-        return;
-    }
-
+    if (!fields.form) return;
     fields.form.reset();
-
+    selected = "custom";
     applyTemplate(templateId);
-
-    const template = getTemplateById(templateId);
-
-    if (template && template.id !== "custom") {
-        fields.name.value = template.name;
-    }
 }
 
 export function initProjectForms(makeProject) {
     const fields = getProjectFields();
+    if (!fields.form) return;
 
-    if (!fields.form) {
-        return;
-    }
+    const custom = getTemplateById("custom") ?? { id: "custom", name: "Personalizado" };
+    fields.choices.replaceChildren(
+        createChoice(custom),
+        ...getTemplates()
+            .filter((template) => template.id !== "custom")
+            .map(createChoice)
+    );
 
-    populateTemplateSelector();
-    fields.form.oninput = refresh;
-
-    fields.template.addEventListener("change", () => {
-        applyTemplate(fields.template.value);
+    fields.form.addEventListener("input", ({ target }) => {
+        if (target.name === "template") applyTemplate(target.value);
+        else refresh();
     });
 
     fields.form.addEventListener("submit", (event) => {
         event.preventDefault();
 
         if (!fields.name.value.trim()) {
-            showToast({
-                title: "Introduce un nombre",
-                type: "warning"
-            });
-
+            showToast({ title: "Introduce un nombre", type: "warning" });
             fields.name.focus();
-
             return;
         }
 
+        const template = selectedTemplate();
+        const width = +fields.width.value,
+            depth = +fields.depth.value;
+
         makeProject({
             name: fields.name.value.trim(),
-            width: +fields.width.value,
-            depth: +fields.depth.value
+            width,
+            depth,
+            height: +fields.height.value || template.height || DEFAULT_HEIGHT,
+            passage: template.passage,
+            openings: fitOpenings(template.openings, width, depth)
         });
     });
 }

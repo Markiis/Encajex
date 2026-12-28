@@ -6,7 +6,25 @@
         "width": 400,
         "depth": 300,
         "icon": "bed-double",
-        "color": "violet"
+        "color": "violet",
+        "height": 250,
+        "passage": 60,
+        "openings": [
+            {
+                "type": "door",
+                "wall": "bottom",
+                "offset": 300,
+                "width": 80,
+                "hinge": "start",
+                "swing": "in"
+            },
+            {
+                "type": "window",
+                "wall": "top",
+                "offset": 130,
+                "width": 140
+            }
+        ]
     },
     {
         "id": "living-room",
@@ -15,7 +33,25 @@
         "width": 500,
         "depth": 400,
         "icon": "sofa",
-        "color": "blue"
+        "color": "blue",
+        "height": 250,
+        "passage": 60,
+        "openings": [
+            {
+                "type": "door",
+                "wall": "bottom",
+                "offset": 390,
+                "width": 90,
+                "hinge": "start",
+                "swing": "in"
+            },
+            {
+                "type": "window",
+                "wall": "top",
+                "offset": 150,
+                "width": 200
+            }
+        ]
     },
     {
         "id": "trunk",
@@ -24,7 +60,9 @@
         "width": 100,
         "depth": 90,
         "icon": "car",
-        "color": "amber"
+        "color": "amber",
+        "height": 50,
+        "passage": 0
     },
     {
         "id": "desk",
@@ -33,7 +71,9 @@
         "width": 140,
         "depth": 70,
         "icon": "monitor",
-        "color": "green"
+        "color": "green",
+        "height": 120,
+        "passage": 0
     },
     {
         "id": "wardrobe",
@@ -42,7 +82,9 @@
         "width": 200,
         "depth": 60,
         "icon": "box",
-        "color": "pink"
+        "color": "pink",
+        "height": 220,
+        "passage": 0
     },
     {
         "id": "storage",
@@ -51,7 +93,25 @@
         "width": 250,
         "depth": 200,
         "icon": "package",
-        "color": "cyan"
+        "color": "cyan",
+        "height": 240,
+        "passage": 60,
+        "openings": [
+            {
+                "type": "door",
+                "wall": "bottom",
+                "offset": 150,
+                "width": 80,
+                "hinge": "start",
+                "swing": "in"
+            },
+            {
+                "type": "window",
+                "wall": "top",
+                "offset": 85,
+                "width": 80
+            }
+        ]
     },
     {
         "id": "garage",
@@ -60,7 +120,25 @@
         "width": 600,
         "depth": 300,
         "icon": "warehouse",
-        "color": "slate"
+        "color": "slate",
+        "height": 240,
+        "passage": 60,
+        "openings": [
+            {
+                "type": "door",
+                "wall": "left",
+                "offset": 105,
+                "width": 90,
+                "hinge": "start",
+                "swing": "in"
+            },
+            {
+                "type": "window",
+                "wall": "top",
+                "offset": 240,
+                "width": 120
+            }
+        ]
     },
     {
         "id": "custom",
@@ -69,6 +147,8 @@
         "width": null,
         "depth": null,
         "icon": "square",
-        "color": "neutral"
+        "color": "neutral",
+        "height": 250,
+        "passage": 0
     }
 ]

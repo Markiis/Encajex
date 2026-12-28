@@ -1,0 +1,98 @@
+/* Informe: solo se imprime #print-report cuando existe. */
+
+@page {
+    size: a4;
+    margin: 14mm;
+}
+
+body:has(#print-report) > :not(#print-report) {
+    display: none !important;
+}
+
+body:has(#print-report) {
+    display: block;
+    min-height: 0;
+    background: #fff;
+    color: #0f172a;
+    print-color-adjust: exact;
+}
+
+#print-report {
+    /* La vista 3D usa variables del tema: en papel, siempre claras. */
+    --color-space: #fff;
+    --color-space-border: #334155;
+    --color-surface-active: #e2e8f0;
+    --color-text: #0f172a;
+
+    display: block;
+    color: #0f172a;
+    font-size: 10pt;
+}
+
+#print-report h1 {
+    font-size: 20pt;
+}
+
+#print-report h2 {
+    margin: 6mm 0 2mm;
+    break-after: avoid;
+    font-size: 12pt;
+}
+
+#print-report .report-meta {
+    color: #475569;
+}
+
+#print-report dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2mm 8mm;
+    padding-block: 4mm;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+#print-report dt {
+    color: #64748b;
+    font-size: 8pt;
+}
+
+#print-report dd {
+    font-family: var(--font-family-mono);
+    font-weight: 700;
+}
+
+#print-report figure {
+    break-inside: avoid;
+}
+
+#print-report figure svg {
+    width: 100%;
+    height: auto;
+    max-height: 120mm;
+}
+
+#print-report table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#print-report :is(th, td) {
+    padding: 1.2mm 2mm;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+#print-report tr {
+    break-inside: avoid;
+}
+
+#print-report ul {
+    padding-left: 5mm;
+    list-style: disc;
+}
+
+#print-report .report-note {
+    margin-top: 8mm;
+    color: #475569;
+    font-size: 8pt;
+}

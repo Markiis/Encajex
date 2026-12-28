@@ -48,6 +48,14 @@ function updateSelectors() {
     });
 }
 
+function updateToggles(theme) {
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+        const label = "Cambiar a tema " + (theme === THEMES.DARK ? "claro" : "oscuro");
+        button.setAttribute("aria-label", label);
+        button.title = label;
+    });
+}
+
 function applyTheme() {
     const resolvedTheme = resolveTheme(currentPreference);
 
@@ -55,6 +63,7 @@ function applyTheme() {
 
     updateLogos(resolvedTheme);
     updateSelectors();
+    updateToggles(resolvedTheme);
 }
 
 export function getThemePreference() {
@@ -87,6 +96,13 @@ export function initTheme() {
     document.querySelectorAll("[data-theme-select]").forEach((selector) => {
         selector.addEventListener("change", () => {
             setTheme(selector.value);
+        });
+    });
+
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const dark = resolveTheme(currentPreference) === THEMES.DARK;
+            setTheme(dark ? THEMES.LIGHT : THEMES.DARK);
         });
     });
 

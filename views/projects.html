@@ -8,8 +8,6 @@
                 Nuevo proyecto
             </a>
         </div>
-
-        <p class="page-description">Consulta, organiza y recupera tus distribuciones.</p>
     </div>
 
     <span id="projects-count" class="sr-only" role="status"></span>
@@ -41,21 +39,21 @@
     </div>
 
     <div class="page-empty" id="projects-empty">
-        <div class="page-empty-icon">
-            <span class="icon-mask icon-folder-open icon-lg" aria-hidden="true"></span>
-        </div>
-
         <h2 class="page-empty-title">Todavía no tienes proyectos</h2>
 
         <p class="page-empty-description">
-            Crea tu primera distribución y empieza a aprovechar mejor tus espacios.
+            Parte de una plantilla o abre un ejemplo ya amueblado para probar.
         </p>
 
-        <a class="btn btn-primary" href="#nuevo-proyecto">
-            <span class="icon-mask icon-plus" aria-hidden="true"></span>
-            Crear proyecto
-        </a>
+        <div class="page-empty-actions">
+            <a class="btn btn-primary" href="#nuevo-proyecto">Elegir una plantilla</a>
+            <button class="btn btn-secondary" type="button" data-open-demo>Abrir ejemplo</button>
+        </div>
     </div>
+
+    <p class="page-no-results" id="projects-no-results" hidden>
+        Sin coincidencias. Prueba otro nombre.
+    </p>
 
     <div class="recent-grid" id="projects-grid" hidden></div>
 </section>

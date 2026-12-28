@@ -96,10 +96,6 @@
     background-color: #b91c1c;
 }
 
-[data-theme="dark"] .setup-status .icon {
-    filter: invert(1);
-}
-
 /* Selector de apariencia */
 
 .theme-selector {
@@ -228,7 +224,37 @@
     mask-image: url("../assets/icons/lucide/move.svg");
 }
 
-
 .icon-warehouse {
     mask-image: url("../assets/icons/lucide/warehouse.svg");
+}
+
+.icon-more {
+    mask-image: url("../assets/icons/lucide/ellipsis.svg");
+}
+
+.icon-door {
+    mask-image: url("../assets/icons/lucide/door-open.svg");
+}
+
+.icon-3d {
+    mask-image: url("../assets/icons/lucide/rotate-3d.svg");
+}
+
+.icon-report {
+    mask-image: url("../assets/icons/lucide/file-text.svg");
+}
+
+.icon-share {
+    mask-image: url("../assets/icons/lucide/share-2.svg");
+}
+
+/* El botón de tema muestra el destino. */
+
+.theme-icon-light,
+[data-theme="dark"] .theme-icon-dark {
+    display: none;
+}
+
+[data-theme="dark"] .theme-icon-light {
+    display: inline-block;
 }

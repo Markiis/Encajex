@@ -5,51 +5,98 @@
             "name": "Demo · Habitación con estudio",
             "width": 400,
             "depth": 300,
+            "height": 250,
+            "passage": 60,
+            "openings": [
+                {
+                    "type": "door",
+                    "wall": "bottom",
+                    "offset": 235,
+                    "width": 80,
+                    "hinge": "start",
+                    "swing": "in"
+                },
+                {
+                    "type": "window",
+                    "wall": "right",
+                    "offset": 85,
+                    "width": 150
+                }
+            ],
             "objects": [
                 {
                     "name": "Cama",
-                    "x": 10,
-                    "y": 10,
+                    "x": 130,
+                    "y": 0,
                     "width": 150,
                     "depth": 200,
                     "color": "#7c3aed",
-                    "locked": false
+                    "locked": false,
+                    "kind": "bed-double"
                 },
                 {
                     "name": "Mesilla",
-                    "x": 170,
-                    "y": 10,
+                    "x": 80,
+                    "y": 0,
                     "width": 45,
                     "depth": 40,
                     "color": "#0d9488",
-                    "locked": false
+                    "locked": false,
+                    "kind": "nightstand"
+                },
+                {
+                    "name": "Mesilla 2",
+                    "x": 285,
+                    "y": 0,
+                    "width": 45,
+                    "depth": 40,
+                    "color": "#0d9488",
+                    "locked": false,
+                    "kind": "nightstand"
                 },
                 {
                     "name": "Escritorio",
-                    "x": 260,
-                    "y": 10,
-                    "width": 130,
-                    "depth": 65,
+                    "x": 340,
+                    "y": 100,
+                    "width": 60,
+                    "depth": 130,
                     "color": "#3b82f6",
-                    "locked": false
+                    "locked": false,
+                    "kind": "desk",
+                    "turn": 1
                 },
                 {
                     "name": "Silla",
-                    "x": 300,
-                    "y": 85,
+                    "x": 285,
+                    "y": 140,
                     "width": 50,
                     "depth": 50,
                     "color": "#0d9488",
-                    "locked": false
+                    "locked": false,
+                    "kind": "chair",
+                    "turn": 3
                 },
                 {
                     "name": "Armario",
-                    "x": 210,
-                    "y": 230,
-                    "width": 180,
-                    "depth": 60,
+                    "x": 0,
+                    "y": 120,
+                    "width": 60,
+                    "depth": 180,
                     "color": "#7c3aed",
-                    "locked": true
+                    "locked": true,
+                    "kind": "wardrobe",
+                    "turn": 3
+                },
+                {
+                    "name": "Planta",
+                    "x": 372,
+                    "y": 272,
+                    "width": 28,
+                    "depth": 28,
+                    "color": "#16a34a",
+                    "locked": false,
+                    "kind": "plant",
+                    "height": 60
                 }
             ]
         },
@@ -57,6 +104,8 @@
             "name": "Demo · Reto de maletero",
             "width": 110,
             "depth": 90,
+            "height": 50,
+            "passage": 0,
             "objects": [
                 {
                     "name": "Maleta",
@@ -65,7 +114,9 @@
                     "width": 70,
                     "depth": 45,
                     "color": "#7c3aed",
-                    "locked": false
+                    "locked": false,
+                    "kind": "suitcase",
+                    "height": 28
                 },
                 {
                     "name": "Caja",
@@ -74,7 +125,9 @@
                     "width": 40,
                     "depth": 30,
                     "color": "#3b82f6",
-                    "locked": false
+                    "locked": false,
+                    "kind": "box",
+                    "height": 30
                 },
                 {
                     "name": "Mochila",
@@ -83,7 +136,9 @@
                     "width": 35,
                     "depth": 25,
                     "color": "#0d9488",
-                    "locked": false
+                    "locked": false,
+                    "kind": "backpack",
+                    "height": 25
                 }
             ]
         }
